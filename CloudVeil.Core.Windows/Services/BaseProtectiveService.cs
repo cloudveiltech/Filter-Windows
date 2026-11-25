@@ -191,8 +191,6 @@ namespace CloudVeil.Core.Windows.Services
             scDelete.CreateNoWindow = true;
             deleteProc = Process.Start(scDelete);
             deleteProc.WaitForExit();
-
-
         }
 
         protected virtual bool Resuscitate()

@@ -401,10 +401,10 @@ namespace CloudVeil.IPC
                 {
                     var args = new DeactivationRequestEventArgs();
 
+                    PushMessage(new DeactivationMessage(args.DeactivationCommand));
+
                     // This fills args.DeactivationCommand.
                     DeactivationRequested?.Invoke(args);
-
-                    PushMessage(new DeactivationMessage(args.DeactivationCommand));
                 }
             }
             else if(msgRealType == typeof(Messages.RelaxedPolicyMessage))

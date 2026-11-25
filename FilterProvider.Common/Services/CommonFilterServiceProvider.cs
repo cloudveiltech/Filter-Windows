@@ -863,7 +863,11 @@ namespace FilterProvider.Common.Services
 
                         if(args.Granted)
                         {
-                            Environment.Exit((int)ExitCodes.ShutdownWithoutSafeguards);
+                            Task.Run(async () =>
+                            {
+                                await Task.Delay(1500);
+                                Environment.Exit((int)ExitCodes.ShutdownWithoutSafeguards);
+                            });
                         }
                         else
                         {
