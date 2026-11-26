@@ -78,7 +78,7 @@ namespace FilterProvider.Common.Util
         /// <summary>
         /// Initializes the update environment. DOES NOT start CloudVeilUpdater.
         /// </summary>
-        private void initializeUpdateEnvironment()
+        private void InitializeUpdateEnvironment()
         {
             Task.Delay(200).Wait();
 
@@ -174,7 +174,7 @@ namespace FilterProvider.Common.Util
                         lastFetchedUpdate.BeginInstallUpdate();
                         ipcServer.Send<object>(IpcCall.ShutdownForUpdate, null);
 
-                        initializeUpdateEnvironment();
+                        InitializeUpdateEnvironment();
                         Environment.Exit((int)ExitCodes.ShutdownForUpdate);
                     });
                 }

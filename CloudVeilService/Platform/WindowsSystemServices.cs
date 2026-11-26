@@ -106,7 +106,7 @@ namespace CloudVeilService.Platform
             ServiceSpawner.Instance.InitializeServices();
         }
 
-        private void trustRootCertificate(X509Certificate2 cert)
+        private void TrustRootCertificate(X509Certificate2 cert)
         {
             var store = new X509Store(StoreName.Root, StoreLocation.LocalMachine);
             store.Open(OpenFlags.ReadWrite);
@@ -148,7 +148,7 @@ namespace CloudVeilService.Platform
                 BCCertificateMaker.ExportDotNetCertificate(cert, writer);
             }
 
-            trustRootCertificate(cert);
+            TrustRootCertificate(cert);
             rootCert = cert;
 
             server.Init(AppSettings.Default.HttpPort, AppSettings.Default.HttpsPort, certPath, keyPath);
@@ -257,7 +257,7 @@ namespace CloudVeilService.Platform
             ProcessExtensions.StartProcessAsCurrentUser(cmdPath, string.Format("/c start \"{0}\"", reportPath));
         }
 
-        private Version getCV4WVersion()
+        private Version GetCV4WVersion()
         {
             Assembly assembly = Assembly.GetExecutingAssembly();
 
@@ -266,7 +266,7 @@ namespace CloudVeilService.Platform
             return name?.Version;
         }
 
-        private string getIpConfigInfo()
+        private string GetIpConfigInfo()
         {
             Process p = new Process();
             string ipconfigPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "ipconfig.exe");
@@ -314,7 +314,7 @@ namespace CloudVeilService.Platform
             return b.ToString();
         }
 
-        private void printProcessToStringBuilder(StringBuilder sb, Process p)
+        private void PrintProcessToStringBuilder(StringBuilder sb, Process p)
         {
             string processName = "n/a";
             int pid = -1;
@@ -350,7 +350,7 @@ namespace CloudVeilService.Platform
             sb.AppendLine($"\t{processName} ({pid}), StartTime={startTimeString}, ProcTime={totalProcessorTimeString}, MemUsage={workingSet / 1024L}KB");
         }
 
-        private string getRunningProcessesReport()
+        private string GetRunningProcessesReport()
         {
             StringBuilder sb = new StringBuilder();
 
@@ -369,7 +369,7 @@ namespace CloudVeilService.Platform
 
                 if(!hasExited)
                 {
-                    printProcessToStringBuilder(sb, p);
+                    PrintProcessToStringBuilder(sb, p);
                 }
             }
 
@@ -384,12 +384,12 @@ namespace CloudVeilService.Platform
 
             try
             {
-                Version currentVersion = getCV4WVersion();
+                Version currentVersion = GetCV4WVersion();
 
                 text.AppendLine($"CV4W {currentVersion.ToString(3)} diagnostics log");
                 text.AppendLine(mainSeparator);
                 text.AppendLine();
-                text.AppendLine(getIpConfigInfo());
+                text.AppendLine(GetIpConfigInfo());
                 text.AppendLine();
                 text.AppendLine(mainSeparator);
                 text.AppendLine();
@@ -397,7 +397,7 @@ namespace CloudVeilService.Platform
                 text.AppendLine();
                 text.AppendLine(mainSeparator);
                 text.AppendLine();
-                text.AppendLine(getRunningProcessesReport());
+                text.AppendLine(GetRunningProcessesReport());
                 text.AppendLine();
                 text.AppendLine(mainSeparator);
                 text.AppendLine("End of Diagnostics log");

@@ -92,7 +92,6 @@ namespace CloudVeil.Core.Windows.Services
 
         public void EnsureAlreadyRunning()
         {
-
             logger.Info($"EnsureAlreadyRunning {processToWatch}");
 
             foreach(var proc in Process.GetProcesses())
@@ -170,29 +169,6 @@ namespace CloudVeil.Core.Windows.Services
             }
         }
 
-        protected void Uninstall()
-        {
-            logger.Info($"Uninstall called for {processBinaryAbsPath}");
-            var scDelete = new ProcessStartInfo("sc");
-            scDelete.Arguments = "delete Warden";
-            scDelete.UseShellExecute = false;
-            scDelete.CreateNoWindow = true;
-            var deleteProc = Process.Start(scDelete);
-            deleteProc.WaitForExit();
-
-            scDelete.Arguments = "delete Sentinel";
-            scDelete.UseShellExecute = false;
-            scDelete.CreateNoWindow = true;
-            deleteProc = Process.Start(scDelete);
-            deleteProc.WaitForExit();
-
-            scDelete.Arguments = "delete FilterServiceProvider";
-            scDelete.UseShellExecute = false;
-            scDelete.CreateNoWindow = true;
-            deleteProc = Process.Start(scDelete);
-            deleteProc.WaitForExit();
-        }
-
         protected virtual bool Resuscitate()
         {
             bool success = false;
@@ -227,8 +203,6 @@ namespace CloudVeil.Core.Windows.Services
                         {
                             case true:
                                 {
-                                    Uninstall();
-
                                     var installStartInfo = new ProcessStartInfo(processBinaryAbsPath);
                                     installStartInfo.Arguments = "install";
                                     installStartInfo.UseShellExecute = false;
@@ -333,10 +307,7 @@ namespace CloudVeil.Core.Windows.Services
         /// </summary>
         public virtual void Shutdown(ExitCodes code)
         {
-            if(code == ExitCodes.ShutdownWithoutSafeguards || code == ExitCodes.ShutdownForUpdate)
-            {
-                Uninstall();
-            }
+            
         }
     }
 }

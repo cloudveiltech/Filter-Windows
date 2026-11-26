@@ -31,6 +31,6 @@ using System.Runtime.InteropServices;
 // Major Version Minor Version Build Number Revision
 //
 // You can specify all the values or you can default the Build and Revision Numbers by using the '*'
-// as shown below: [assembly: AssemblyVersion("2.4.3")]
-[assembly: AssemblyVersion("2.4.3")]
-[assembly: AssemblyFileVersion("2.4.3")]
+// as shown below: [assembly: AssemblyVersion("2.3.01")]
+[assembly: AssemblyVersion("2.3.01")]
+[assembly: AssemblyFileVersion("2.3.01")]

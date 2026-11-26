@@ -195,16 +195,6 @@ if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
 }
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration x64\Warden.exe"
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration x64\Sentinel.exe"
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
 
 echo "Building MSI x64"
 
@@ -226,16 +216,6 @@ if ($LASTEXITCODE -ne 0) {
 	Exit
 }
 & $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration arm64\FilterAgent.Windows.exe" 
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration arm64\Warden.exe"
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration arm64\Sentinel.exe"
 if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
@@ -264,16 +244,7 @@ if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
 }
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration x86\Warden.exe"
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration x86\Sentinel.exe"
-if ($LASTEXITCODE -ne 0) {
-	echo "ERROR executing signtool"
-	Exit
-}
+
 echo "Building MSI x86"
 & $msbuildPath /p:Configuration=$configuration /p:SolutionDir=$currentLocation $payload86 /t:Clean,Build 
 & $msbuildPath /p:Configuration=$configuration /p:SolutionDir=$currentLocation $setup86 /t:Clean,Build,SignMsi 

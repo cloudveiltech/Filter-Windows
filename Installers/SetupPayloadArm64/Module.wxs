@@ -1,6 +1,6 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Module Id="CloudVeilPayload" Language="1033" Version="2.2.74" Codepage="1252" Guid="433B312B470946BCB84F97D922EAD9E1" InstallerVersion="500">
+  <Module Id="CloudVeilPayload" Language="1033" Version="2.3.01" Codepage="1252" Guid="433B312B470946BCB84F97D922EAD9E1" InstallerVersion="500">
     <SummaryInformation Description="SetupPayloadArm64" Manufacturer="CloudVeil Technologies Inc." />
     <CustomAction Id="PreventDowngrading" Error="Newer version already installed." />
     <!-- Initialize the 'NEWRETARGETABLEPROPERTY1' directory property. -->
@@ -149,12 +149,6 @@
       <Component Id="NODATIME.DLL" DiskId="1" Guid="D288943E-A1B7-4268-AC26-CAD1365F9223">
         <File Id="NODATIME.DLL" Name="NodaTime.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\NodaTime.dll" />
       </Component>
-      <Component Id="SENTINEL.EXE" DiskId="1" Guid="24E55FFE-D3A3-44D2-BB1A-2E22CE3C6BD0">
-        <File Id="SENTINEL.EXE" Name="Sentinel.exe" Source="..\..\CloudVeilGUI\bin\Release Arm64\Sentinel.exe" />
-      </Component>
-      <Component Id="SENTINEL.EXE.CONFIG" DiskId="1" Guid="4A4FDC09-89F0-4F11-A604-0213A5B12BC2">
-        <File Id="SENTINEL.EXE.CONFIG" Name="Sentinel.exe.config" Source="..\..\CloudVeilGUI\bin\Release Arm64\Sentinel.exe.config" />
-      </Component>
       <Component Id="SENTRY.DLL" DiskId="1" Guid="F2FF5BC2-A274-406D-8C77-2A3C9A166557">
         <File Id="SENTRY.DLL" Name="Sentry.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Sentry.dll" />
       </Component>
@@ -223,12 +217,6 @@
       </Component>
       <Component Id="TOPSHELF.DLL" DiskId="1" Guid="20ADF61F-E845-4D0F-AB7B-C91D0D707013">
         <File Id="TOPSHELF.DLL" Name="Topshelf.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Topshelf.dll" />
-      </Component>
-      <Component Id="WARDEN.EXE" DiskId="1" Guid="562CD218-1480-4574-AD55-045EBE3ABE36">
-        <File Id="WARDEN.EXE" Name="Warden.exe" Source="..\..\CloudVeilGUI\bin\Release Arm64\Warden.exe" />
-      </Component>
-      <Component Id="WARDEN.EXE.CONFIG" DiskId="1" Guid="D518BA3A-D088-44B9-9959-2CB2B3C41B8E">
-        <File Id="WARDEN.EXE.CONFIG" Name="Warden.exe.config" Source="..\..\CloudVeilGUI\bin\Release Arm64\Warden.exe.config" />
       </Component>
       <Component Id="WINDIVERTSHARP.DLL" DiskId="1" Guid="4CB2EC38-241D-4E31-A257-32E005BBF50B">
         <File Id="WINDIVERTSHARP.DLL" Name="WinDivertSharp.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\WinDivertSharp.dll" />

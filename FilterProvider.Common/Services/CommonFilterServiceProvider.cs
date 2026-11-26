@@ -99,6 +99,7 @@ namespace FilterProvider.Common.Services
             return true;
         }
 
+
         public bool Stop()
         {
             logger.Info("FilterServiceProvider stop called");
@@ -371,11 +372,11 @@ namespace FilterProvider.Common.Services
             public string userEmail { get; set; }
         }
 
-        private void onRetrieveTokenTimeout(object state)
+        private void OnRetrieveTokenTimeout(object state)
         {
             if(RetrieveToken())
             {
-                onAuthSuccess();
+                OnAuthSuccess();
                 retrieveTokenTimer.Change(Timeout.Infinite, Timeout.Infinite);
             }
         }
@@ -444,11 +445,11 @@ namespace FilterProvider.Common.Services
             }
         }
 
-        private CertificateExemptionsController createControlServerCertificateExemptionsController()
+        private CertificateExemptionsController CreateControlServerCertificateExemptionsController()
         {
             return new CertificateExemptionsController(certificateExemptions);
         }
-        private RelaxedPolicyController createControlServerRelaxedPolicyController()
+        private RelaxedPolicyController CreateControlServerRelaxedPolicyController()
         {
             return new RelaxedPolicyController(relaxedPolicy);
         }
@@ -556,8 +557,8 @@ namespace FilterProvider.Common.Services
                         });
 
                     controlServer = new Server(AppSettings.Default.ConfigServerPort, cert);
-                    controlServer.RegisterController(typeof(CertificateExemptionsController), createControlServerCertificateExemptionsController);
-                    controlServer.RegisterController(typeof(RelaxedPolicyController), createControlServerRelaxedPolicyController);
+                    controlServer.RegisterController(typeof(CertificateExemptionsController), CreateControlServerCertificateExemptionsController);
+                    controlServer.RegisterController(typeof(RelaxedPolicyController), CreateControlServerRelaxedPolicyController);
                     controlServer.Start();
                 }
                 catch(Exception ex)
@@ -609,14 +610,14 @@ namespace FilterProvider.Common.Services
                 timeDetection = new TimeDetection(SystemClock.Instance);
                 timeDetection.ZoneTamperingDetected += OnZoneTampering;
 
-                timeRestrictionsTimer = new Timer(timeRestrictionsCheck, null, 0, 1000);
-                retrieveTokenTimer = new Timer(onRetrieveTokenTimeout, null, Timeout.Infinite, Timeout.Infinite);
+                timeRestrictionsTimer = new Timer(TimeRestrictionsCheck, null, 0, 1000);
+                retrieveTokenTimer = new Timer(OnRetrieveTokenTimeout, null, Timeout.Infinite, Timeout.Infinite);
 
                 siteFiltering = new SiteFiltering(ipcServer, timeDetection, PolicyConfiguration, certificateExemptions);
                 siteFiltering.RequestBlocked += OnRequestBlocked;
 
-                policyConfiguration.OnConfigurationLoaded += configureThreshold;
-                policyConfiguration.OnConfigurationLoaded += updateTimerFrequency;
+                policyConfiguration.OnConfigurationLoaded += ConfigureThreshold;
+                policyConfiguration.OnConfigurationLoaded += UpdateTimerFrequency;
 
                 if(string.IsNullOrEmpty(WebServiceUtil.Default.AuthToken) && !RetrieveToken())
                 {
@@ -663,7 +664,7 @@ namespace FilterProvider.Common.Services
                                             else
                                             {
                                                 WebServiceUtil.Default.UserEmail = args.Username;
-                                                onAuthSuccess();
+                                                OnAuthSuccess();
                                             }
                                         }
                                         break;
@@ -865,6 +866,7 @@ namespace FilterProvider.Common.Services
                         {
                             Task.Run(async () =>
                             {
+                                UninstallMainService();
                                 await Task.Delay(1500);
                                 Environment.Exit((int)ExitCodes.ShutdownWithoutSafeguards);
                             });
@@ -1098,11 +1100,40 @@ namespace FilterProvider.Common.Services
 
             backgroundInitWorker.RunWorkerAsync();
             RegisterProtocol();
+            UninstallLegacyServices();
+        }
+
+        protected void UninstallMainService()
+        {
+            logger.Info($"Uninstall called for FilterServiceProvider");
+            var scDelete = new ProcessStartInfo("sc");
+            scDelete.Arguments = "delete FilterServiceProvider";
+            scDelete.UseShellExecute = false;
+            scDelete.CreateNoWindow = true;
+            var deleteProc = Process.Start(scDelete);
+            deleteProc.WaitForExit();
+        }
+
+        protected void UninstallLegacyServices()
+        {
+            UninstallLegacyService("Warden");
+            UninstallLegacyService("Sentinel");
+        }
+
+        private void UninstallLegacyService(string name)
+        {
+            var scDelete = new ProcessStartInfo("sc");
+
+            scDelete.Arguments = $"delete {name}";
+            scDelete.UseShellExecute = false;
+            scDelete.CreateNoWindow = true;
+            var deleteProc = Process.Start(scDelete);
+            deleteProc.WaitForExit();
         }
 
         private void RegisterProtocol()
         {
-            string guiPath = getGuiPath();
+            string guiPath = GetGuiPath();
 
             // Check if the custom protocol already exists
             RegistryKey key = Registry.ClassesRoot.OpenSubKey(CUSTOM_PROTOCOL);
@@ -1136,7 +1167,7 @@ namespace FilterProvider.Common.Services
             }
         }
 
-        private string getGuiPath()
+        private string GetGuiPath()
         {
             string servicePath = Process.GetCurrentProcess().MainModule.FileName;
             string exeName = Process.GetCurrentProcess().MainModule.ModuleName;
@@ -1145,7 +1176,7 @@ namespace FilterProvider.Common.Services
         }
 
 
-        private void onAuthSuccess()
+        private void OnAuthSuccess()
         {
             Status = FilterStatus.Running;
             ipcServer.NotifyAuthenticationStatus(AuthenticationAction.Authenticated, WebServiceUtil.Default.UserEmail);
@@ -1156,7 +1187,7 @@ namespace FilterProvider.Common.Services
         }
 
 
-        private void timeRestrictionsCheck(object state)
+        private void TimeRestrictionsCheck(object state)
         {
             bool? areTimeRestrictionsActive = false;
             try
@@ -1200,7 +1231,7 @@ namespace FilterProvider.Common.Services
             }
             catch(Exception ex)
             {
-                logger.Error("timeRestrictionsCheck error occurred.");
+                logger.Error("TimeRestrictionsCheck error occurred.");
                 LoggerUtil.RecursivelyLogException(logger, ex);
             }
         }
@@ -1229,18 +1260,18 @@ namespace FilterProvider.Common.Services
             return null;
         }
 
-        private void updateTimerFrequency(object sender, EventArgs e)
+        private void UpdateTimerFrequency(object sender, EventArgs e)
         {
             if(policyConfiguration.Configuration != null)
             {
                 // Put the new update frequence into effect.
-                logger.Info($"updateTimerFrequency Setting update timer to {policyConfiguration.Configuration.UpdateFrequency}"); ;
+                logger.Info($"UpdateTimerFrequency Setting update timer to {policyConfiguration.Configuration.UpdateFrequency}"); ;
                 updateCheckTimer?.Change(policyConfiguration.Configuration.UpdateFrequency, Timeout.InfiniteTimeSpan);
             }
         }
 
         #region Configuration event functions
-        private void configureThreshold(object sender, EventArgs e)
+        private void ConfigureThreshold(object sender, EventArgs e)
         {
             if(policyConfiguration.Configuration != null && policyConfiguration.Configuration.UseThreshold)
             {
@@ -1320,10 +1351,13 @@ namespace FilterProvider.Common.Services
             // Start filtering, always.
             if(filteringEngine != null && !filteringEngine.IsRunning)
             {
+                logger.Info("11111111111111111111");
                 filterEngineStartupBgWorker = new BackgroundWorker();
                 filterEngineStartupBgWorker.DoWork += ((object sender, DoWorkEventArgs e) =>
                 {
+                    logger.Info("2222222222222222222");
                     StartFiltering();
+                    logger.Info("6666666666");
                 });
 
                 filterEngineStartupBgWorker.RunWorkerAsync();
@@ -1335,9 +1369,12 @@ namespace FilterProvider.Common.Services
             // option to trust the local certificate store, we don't have to do that anymore.
             try
             {
+                logger.Info("33333333333333");
                 if(!string.IsNullOrEmpty(WebServiceUtil.Default.AuthToken))
                 {
+                    logger.Info("4444444444444444");
                     trustManager.EstablishTrust();
+                    logger.Info("55555555555555555");
                 }
             }
             catch(Exception ffe)
@@ -1514,7 +1551,7 @@ namespace FilterProvider.Common.Services
 
             try
             {
-                if(Environment.ExitCode == (int)ExitCodes.ShutdownWithoutSafeguards)
+                if(Environment.ExitCode == (int)ExitCodes.ShutdownWithoutSafeguards || Environment.ExitCode == (int)ExitCodes.ShutdownForUpdate)
                 {
                     logger.Info("Filter service provider process shutting down without safeguards.");
 
@@ -1658,7 +1695,7 @@ namespace FilterProvider.Common.Services
         /// <param name="appAbsolutePath"></param>
         /// <param name="appName"></param>
         /// <returns></returns>
-        private bool isAppInList(HashSet<string> list, string appAbsolutePath, string appName)
+        private bool IsAppInList(HashSet<string> list, string appAbsolutePath, string appName)
         {
             if(list.Contains(appName))
             {
@@ -2113,6 +2150,7 @@ namespace FilterProvider.Common.Services
                     }
                     else
                     {
+                        UninstallMainService();
                         // Means that our user got a granted deactivation request, or installed but
                         // never activated.
                         logger.Info("Shutting down without safeguards.");

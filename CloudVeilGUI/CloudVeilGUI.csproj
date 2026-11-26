@@ -368,23 +368,13 @@
       <Project>{C5CF6D3F-967F-4BB2-BAC9-5A47C6C1867B}</Project>
       <Name>FilterProvider.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Sentinel\Sentinel.csproj">
-      <Project>{0e495b33-f43f-48d6-82cd-ece35ba8f529}</Project>
-      <Name>Sentinel</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Warden\Warden.csproj">
-      <Project>{bd5ad48c-8575-42aa-b246-1906d89b164b}</Project>
-      <Name>Warden</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup Condition="'$(Platform)' == 'AnyCPU'">
     <Platform>x64</Platform>
   </PropertyGroup>
   <PropertyGroup>
-    <PostBuildEvent>%25systemroot%25\System32\xcopy /E /Y /C "$(ProjectDir)..\CloudVeilService\bin\$(Configuration) $(Platform)\*.*" "$(TargetDir)"
-%25systemroot%25\System32\xcopy /E /Y /C "$(ProjectDir)..\Warden\bin\$(Platform)\$(Configuration)\*.*" "$(TargetDir)"
-%25systemroot%25\System32\xcopy /E /Y /C "$(ProjectDir)..\Sentinel\bin\$(Platform)\$(Configuration)\*.*" "$(TargetDir)"</PostBuildEvent>
+    <PostBuildEvent>%25systemroot%25\System32\xcopy /E /Y /C "$(ProjectDir)..\CloudVeilService\bin\$(Configuration) $(Platform)\*.*" "$(TargetDir)"</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

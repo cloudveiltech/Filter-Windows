@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.1.11312.151 d18.0
+VisualStudioVersion = 18.1.11312.151
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cloudveil.Core.Windows", "CloudVeil.Core.Windows\Cloudveil.Core.Windows.csproj", "{21FEED3B-6E82-4FED-874E-2EEC12C4B28C}"
 EndProject
@@ -20,10 +20,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CloudVeilService", "CloudVeilService\CloudVeilService.csproj", "{620ADC88-B91D-4FDA-A791-8B92473E927A}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Filter.Native.Windows", "Filter.Native.Windows\Filter.Native.Windows.vcxproj", "{D408BC68-1372-4760-BC98-D2DFE86B2704}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warden", "Warden\Warden.csproj", "{BD5AD48C-8575-42AA-B246-1906D89B164B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sentinel", "Sentinel\Sentinel.csproj", "{0E495B33-F43F-48D6-82CD-ECE35BA8F529}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -207,54 +203,6 @@ Global
 		{D408BC68-1372-4760-BC98-D2DFE86B2704}.Release|x64.Build.0 = Release|x64
 		{D408BC68-1372-4760-BC98-D2DFE86B2704}.Release|x86.ActiveCfg = Release|Win32
 		{D408BC68-1372-4760-BC98-D2DFE86B2704}.Release|x86.Build.0 = Release|Win32
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|ARM64.ActiveCfg = Debug|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|ARM64.Build.0 = Debug|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|x64.ActiveCfg = Debug|x64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|x64.Build.0 = Debug|x64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Debug|x86.Build.0 = Debug|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|Any CPU.ActiveCfg = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|Any CPU.Build.0 = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|ARM64.ActiveCfg = Release|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|ARM64.Build.0 = Release|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|x64.ActiveCfg = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|x64.Build.0 = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|x86.ActiveCfg = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release Signed|x86.Build.0 = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|ARM64.ActiveCfg = Release|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|ARM64.Build.0 = Release|ARM64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|x64.ActiveCfg = Release|x64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|x64.Build.0 = Release|x64
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|x86.ActiveCfg = Release|x86
-		{BD5AD48C-8575-42AA-B246-1906D89B164B}.Release|x86.Build.0 = Release|x86
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|ARM64.ActiveCfg = Debug|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|ARM64.Build.0 = Debug|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|x64.ActiveCfg = Debug|x64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|x64.Build.0 = Debug|x64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Debug|x86.Build.0 = Debug|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|Any CPU.ActiveCfg = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|Any CPU.Build.0 = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|ARM64.ActiveCfg = Release|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|ARM64.Build.0 = Release|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|x64.ActiveCfg = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|x64.Build.0 = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|x86.ActiveCfg = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release Signed|x86.Build.0 = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|ARM64.ActiveCfg = Release|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|ARM64.Build.0 = Release|ARM64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|x64.ActiveCfg = Release|x64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|x64.Build.0 = Release|x64
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|x86.ActiveCfg = Release|x86
-		{0E495B33-F43F-48D6-82CD-ECE35BA8F529}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

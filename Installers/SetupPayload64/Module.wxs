@@ -1,5 +1,5 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Module Id="CloudVeilPayload" Language="1033" Version="2.2.74" Codepage="1252" Guid="0862028596DF4668AB1D736D2B40424F" InstallerVersion="300">
+  <Module Id="CloudVeilPayload" Language="1033" Version="2.3.01" Codepage="1252" Guid="0862028596DF4668AB1D736D2B40424F" InstallerVersion="300">
     <SummaryInformation Description="SetupPayload64" Manufacturer="CloudVeil Technologies Inc." />
     <CustomAction Id="PreventDowngrading" Error="Newer version already installed." />
     <!-- Initialize the 'NEWRETARGETABLEPROPERTY1' directory property. -->
@@ -42,8 +42,6 @@
     <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\arm64\* -->
     <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\*.pdb -->
     <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\FilterStarter.exe -->
-    <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\Sentinel.exe -->
-    <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\Warden.exe -->
     <!-- ignore-file:..\..\CloudVeilGUI\bin\Release x64\WinDivertSharp.xml -->
     <Directory Id="NEWRETARGETABLEPROPERTY1" Name="Module Retargetable Folder">
       <Component Id="com_dirNEWRETARGETABLEPROPERTY1" Guid="7FCC187A-2F9F-475E-B4A9-7F69518D88D3" Transitive="yes">
@@ -87,12 +85,6 @@
       </Component>
       <Component Id="com_CF59B35B_53F0_0D47_961D_74CE487FCCCB" Guid="7B353703-B680-4538-A8DD-3D2FCDE9D99E" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_CF59B35B_53F0_0D47_961D_74CE487FCCCB" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="com_E8117332_911F_4BDA_8E78_8629CBF78857" Guid="E8117332-911F-4BDA-8E78-8629CBF78857" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_E8117332_911F_4BDA_8E78_8629CBF78857" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="Warden.exe" Source="..\..\CloudVeilGUI\bin\Release x64\Warden.exe" KeyPath="yes" />
-      </Component>
-      <Component Id="com_100E89F0_A6E7_49B6_AB34_3AA80C101F2D" Guid="100E89F0-A6E7-49B6-AB34-3AA80C101F2D" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_100E89F0_A6E7_49B6_AB34_3AA80C101F2D" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="Sentinel.exe" Source="..\..\CloudVeilGUI\bin\Release x64\Sentinel.exe" KeyPath="yes" />
       </Component>
       <!-- The 'InstallGuard' project output. -->
       <!--<Component Id="comp_4DF2BCC6_189C" Guid="CE192BB4-A8BC-41F4-9829-291107227FE7" Permanent="no" SharedDllRefCount="no" Transitive="no">

@@ -93,6 +93,7 @@ namespace CloudVeilService.Services
             }
         }
 
+
         public bool Stop()
         {
             // We always return false because we don't let anyone tell us that we're going to stop.
