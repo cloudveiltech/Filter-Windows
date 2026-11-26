@@ -40,49 +40,45 @@ Function Find-MsBuild([int] $MaxVersion = 2026)
     throw "Yikes - Unable to find msbuild"
 }
 
-<# Finish this tomorrow #>
 Function Find-SignTool()
 {
-    $winsdkKey = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\v8.0" -ErrorAction SilentlyContinue
+    # 1. Already on PATH (e.g. Developer PowerShell / CI agent)
+    $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue
+    If ($cmd) { return $cmd.Source }
 
-    If (!$winsdkKey -or !$winsdkKey.InstallationFolder) {
-        $winsdkKey = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Kits\Installed Roots"
+    # 2. Windows 10/11 SDK: <KitsRoot10>\bin\<version>\<arch>\signtool.exe (pick newest version)
+    $roots = @()
+    $kitsKey = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Kits\Installed Roots" -ErrorAction SilentlyContinue
+    If ($kitsKey -and $kitsKey.KitsRoot10) { $roots += $kitsKey.KitsRoot10 }
+    $roots += "${Env:ProgramFiles(x86)}\Windows Kits\10\"
 
-        If (!$winsdkKey) { return '' }
-        If (!$winsdkKey.KitsRoot10) { return '' }
+    foreach ($root in ($roots | Select-Object -Unique)) {
+        $binDir = Join-Path $root "bin"
+        If (!(Test-Path $binDir)) { continue }
 
-        $winsdk = $winsdkKey.KitsRoot10
+        $versionDirs = Get-ChildItem -Path $binDir -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+(\.\d+){3}$' } |
+            Sort-Object { [System.Version]$_.Name } -Descending
 
-        Write-Host $winsdk
-    } Else {
-        If(!$winsdkKey.InstallationFolder) { return '' }
-        $winsdk = $winsdkKey.InstallationFolder
-    }
+        foreach ($dir in $versionDirs) {
+            foreach ($arch in @("x64", "x86")) {
+                $candidate = Join-Path $dir.FullName "$arch\signtool.exe"
+                If (Test-Path $candidate) { return $candidate }
+            }
+        }
 
-    $signtoolWinSDK = $winsdk + "\bin\x86\signtool.exe"
-
-    If(Test-Path $signtoolWinSDK) {
-        return $signtoolWinSDK
-    }
-
-    $win10SDKKey = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\v10.0" -ErrorAction SilentlyContinue
-
-    If(!$win10SDKKey) {
-        $win10SDKKey = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Microsoft\Microsoft SDKs\Windows\v10.0" -ErrorAction SilentlyContinue
-
-        if(!$win10SDKKey) {
-            return ''
+        # Older SDK layout without version folders
+        foreach ($arch in @("x64", "x86")) {
+            $candidate = Join-Path $binDir "$arch\signtool.exe"
+            If (Test-Path $candidate) { return $candidate }
         }
     }
 
-    $win10SDKBinPath = $win10SDKKey.InstallationFolder + "bin\"
-    $win10SDKVersion = $win10SDKKey.ProductVersion + ".0\"
-    $win10SDKVersionBinPath = $win10SDKBinPath + $win10SDKVersion
-
-    $signtool = "echo"#$win10SDKVersionBinPath + "x86\signtool.exe"
-
-    if(Test-Path $signtool) {
-        return $signtool
+    # 3. Windows 8 SDK
+    $win8Key = Get-ItemProperty -Path "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft SDKs\Windows\v8.0" -ErrorAction SilentlyContinue
+    If ($win8Key -and $win8Key.InstallationFolder) {
+        $candidate = Join-Path $win8Key.InstallationFolder "bin\x86\signtool.exe"
+        If (Test-Path $candidate) { return $candidate }
     }
 
     return ''
@@ -95,6 +91,10 @@ if($Env:CONFIGURATION -eq "Debug") {
 
 $msbuildPath = Find-MsBuild
 $signtoolPath = Find-SignTool
+If ([string]::IsNullOrEmpty($signtoolPath)) {
+    throw "Unable to find signtool.exe. Install the Windows SDK (Signing Tools for Desktop Apps) or add signtool to PATH."
+}
+echo "Using signtool: $signtoolPath"
 $currentLocation = Get-Location
 
 $cleanBuild = "Clean,Build"
@@ -185,7 +185,7 @@ if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
 }
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc."/a "CloudVeilGUI\bin\$configuration x64\FilterServiceProvider.exe" 
+& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration x64\FilterServiceProvider.exe" 
 if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
@@ -220,7 +220,7 @@ if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
 }
-& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc."/a "CloudVeilGUI\bin\$configuration arm64\FilterServiceProvider.exe" 
+& $signtoolPath sign /td SHA256 /fd SHA512 /tr http://timestamp.digicert.com /n "CloudVeil Technology, Inc." /a "CloudVeilGUI\bin\$configuration arm64\FilterServiceProvider.exe" 
 if ($LASTEXITCODE -ne 0) {
 	echo "ERROR executing signtool"
 	Exit
