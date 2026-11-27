@@ -80,9 +80,6 @@
       <Component Id="com_E0263D25_7800_4353_A5A3_861E14A9BCCD" Guid="E0263D25-7800-4353-A5A3-861E14A9BCCD" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_E0263D25_7800_4353_A5A3_861E14A9BCCD" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="System.ValueTuple.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.ValueTuple.dll" KeyPath="yes" />
       </Component>
-      <Component Id="com_B71AA335_0E78_E443_82DB_7AE818845593" Guid="4B61DA14-93CD-48C6-8073-707B4CCAA30C" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_B71AA335_0E78_E443_82DB_7AE818845593" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="System.Text.Encoding.CodePages.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Text.Encoding.CodePages.dll" KeyPath="yes" />
-      </Component>
       <Component Id="com_CF59B35B_53F0_0D47_961D_74CE487FCCCB" Guid="7B353703-B680-4538-A8DD-3D2FCDE9D99E" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_CF59B35B_53F0_0D47_961D_74CE487FCCCB" DiskId="1" Hidden="no" ReadOnly="no" System="no" Vital="yes" Compressed="yes" Name="System.Runtime.CompilerServices.Unsafe.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Runtime.CompilerServices.Unsafe.dll" KeyPath="yes" />
       </Component>
@@ -142,12 +139,6 @@
       <Component Id="comp_0CF71C8C_3D22" Guid="26AA4EC4-1F6E-467D-BC7B-2F158B31F6B0" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_D2DDC861_2608" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="ManagedWifi.dll" Source="..\..\CloudVeilGUI\bin\Release x64\ManagedWifi.dll" KeyPath="yes" />
       </Component>
-      <Component Id="comp_77F6F034_A5C4" Guid="C4291C82-95EC-4E4A-9D25-005B0DD0D72D" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_296D4AAF_1158" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.CodeAnalysis.CSharp.dll" Source="..\..\CloudVeilGUI\bin\Release x64\Microsoft.CodeAnalysis.CSharp.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="comp_77853F9B_5CF4" Guid="19EE8454-1B54-4FBB-BD22-BED208DCA331" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_09C5C12B_2561" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.CodeAnalysis.dll" Source="..\..\CloudVeilGUI\bin\Release x64\Microsoft.CodeAnalysis.dll" KeyPath="yes" />
-      </Component>
       <Component Id="comp_10E06469_8211" Guid="4B6407FE-5793-4DA6-9BDD-63B1DF0AB46A" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_D260A6A1_817D" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.Data.Sqlite.dll" Source="..\..\CloudVeilGUI\bin\Release x64\Microsoft.Data.Sqlite.dll" KeyPath="yes" />
       </Component>
@@ -186,9 +177,6 @@
       </Component>
       <Component Id="comp_8B0C03BB_F50A" Guid="7B1CE0E8-0E72-4EFB-9EB9-C7FF3800C447" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_684E9962_0FE1" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Numerics.Vectors.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Numerics.Vectors.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="comp_A4A77E63_2997" Guid="FAC967B7-5078-4178-B0B9-BA1C2B131D7F" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_49C4D337_3CC3" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Reflection.Metadata.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Reflection.Metadata.dll" KeyPath="yes" />
       </Component>
       <Component Id="comp_770EBE31_7E27" Guid="95C8D416-D468-42D9-8845-B9F1134E5E34" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_D50AB5FE_C921" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Reflection.TypeExtensions.dll" Source="..\..\CloudVeilGUI\bin\Release x64\System.Reflection.TypeExtensions.dll" KeyPath="yes" />

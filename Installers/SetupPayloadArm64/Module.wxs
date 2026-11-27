@@ -118,13 +118,7 @@
       </Component>
       <Component Id="MANAGEDWIFI.DLL" DiskId="1" Guid="FD10D629-0888-42B3-B625-F2E646923E21">
         <File Id="MANAGEDWIFI.DLL" Name="ManagedWifi.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\ManagedWifi.dll" />
-      </Component>
-      <Component Id="MICROSOFT.CODEANALYSIS.CSHARP.DLL" DiskId="1" Guid="544350B7-7ECD-4F21-93C1-2AD60FEC5B1F">
-        <File Id="MICROSOFT.CODEANALYSIS.CSHARP.DLL" Name="Microsoft.CodeAnalysis.CSharp.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Microsoft.CodeAnalysis.CSharp.dll" />
-      </Component>
-      <Component Id="MICROSOFT.CODEANALYSIS.DLL" DiskId="1" Guid="1D4D9BD9-861F-4DBE-9CB9-C46C94919F96">
-        <File Id="MICROSOFT.CODEANALYSIS.DLL" Name="Microsoft.CodeAnalysis.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Microsoft.CodeAnalysis.dll" />
-      </Component>
+      </Component>     
       <Component Id="MICROSOFT.DATA.SQLITE.DLL" DiskId="1" Guid="5A7A0899-545A-4803-B2D2-9E26D8CC1E9F">
         <File Id="MICROSOFT.DATA.SQLITE.DLL" Name="Microsoft.Data.Sqlite.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Microsoft.Data.Sqlite.dll" />
       </Component>
@@ -188,9 +182,6 @@
       <Component Id="SYSTEM.NUMERICS.VECTORS.DLL" DiskId="1" Guid="B8F96B65-AAA8-4686-9163-B055ADBD6098">
         <File Id="SYSTEM.NUMERICS.VECTORS.DLL" Name="System.Numerics.Vectors.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.Numerics.Vectors.dll" />
       </Component>
-      <Component Id="SYSTEM.REFLECTION.METADATA.DLL" DiskId="1" Guid="1757C1A7-D47A-4E0C-A6B2-407509E605AB">
-        <File Id="SYSTEM.REFLECTION.METADATA.DLL" Name="System.Reflection.Metadata.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.Reflection.Metadata.dll" />
-      </Component>
       <Component Id="SYSTEM.REFLECTION.TYPEEXTENSIONS.DLL" DiskId="1" Guid="0DFCE9E5-72BF-49C2-A876-541F43834136">
         <File Id="SYSTEM.REFLECTION.TYPEEXTENSIONS.DLL" Name="System.Reflection.TypeExtensions.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.Reflection.TypeExtensions.dll" />
       </Component>
@@ -205,9 +196,6 @@
       </Component>
       <Component Id="SYSTEM.SERVICEMODEL.SYNDICATION.DLL" DiskId="1" Guid="DF0C5ED8-9513-46E9-B3A8-FBB7E59B7A4F">
         <File Id="SYSTEM.SERVICEMODEL.SYNDICATION.DLL" Name="System.ServiceModel.Syndication.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.ServiceModel.Syndication.dll" />
-      </Component>
-      <Component Id="SYSTEM.TEXT.ENCODING.CODEPAGES.DLL" DiskId="1" Guid="B73C0510-7423-4FA5-A01A-AA34D14CFBF7">
-        <File Id="SYSTEM.TEXT.ENCODING.CODEPAGES.DLL" Name="System.Text.Encoding.CodePages.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.Text.Encoding.CodePages.dll" />
       </Component>
       <Component Id="SYSTEM.VALUETUPLE.DLL" DiskId="1" Guid="0C136708-70A3-45FC-8CE8-330D13EBD1F7">
         <File Id="SYSTEM.VALUETUPLE.DLL" Name="System.ValueTuple.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\System.ValueTuple.dll" />

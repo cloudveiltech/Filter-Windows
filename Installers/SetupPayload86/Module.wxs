@@ -162,12 +162,6 @@
       <Component Id="comp_E3A21AA0_5F0E" Guid="F4AFABAD-744A-4BED-8566-127F145BACCF" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_693783B9_4464" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="ManagedWifi.dll" Source="..\..\CloudVeilGUI\bin\Release x86\ManagedWifi.dll" KeyPath="yes" />
       </Component>
-      <Component Id="comp_B82A58F7_4BBE" Guid="8902EB95-76AF-4BAD-A1BC-CCE084EF25C3" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_1D6BBE7B_DFCC" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.CodeAnalysis.dll" Source="..\..\CloudVeilGUI\bin\Release x86\Microsoft.CodeAnalysis.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="comp_BBC9747C_950E" Guid="0E14A5BE-E9F3-4397-8221-EEB4E4DF7E22" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_3D0A3036_CECC" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.CodeAnalysis.CSharp.dll" Source="..\..\CloudVeilGUI\bin\Release x86\Microsoft.CodeAnalysis.CSharp.dll" KeyPath="yes" />
-      </Component>
       <Component Id="comp_3B0341D1_EFB7" Guid="489640CD-10AE-43D5-82F9-63CEEB8E70DC" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_A3CCBFAF_E243" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="Microsoft.Win32.TaskScheduler.dll" Source="..\..\CloudVeilGUI\bin\Release x86\Microsoft.Win32.TaskScheduler.dll" KeyPath="yes" />
       </Component>
@@ -213,9 +207,6 @@
       <Component Id="comp_5737FFF7_43F8" Guid="C5C377CF-CAD1-4954-AC2C-EE1CC698391E" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_682D1867_C68F" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Numerics.Vectors.dll" Source="..\..\CloudVeilGUI\bin\Release x86\System.Numerics.Vectors.dll" KeyPath="yes" />
       </Component>
-      <Component Id="comp_6ED7B4EA_E5B4" Guid="CF4FC702-EDB9-4A83-A404-B9DB35FFC890" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_EF69B521_C62C" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Reflection.Metadata.dll" Source="..\..\CloudVeilGUI\bin\Release x86\System.Reflection.Metadata.dll" KeyPath="yes" />
-      </Component>
       <Component Id="comp_A139CF7A_510B" Guid="23EAF837-B7AB-4400-B0D5-FF57AD7055F7" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_7ECAFD8D_1BE1" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Reflection.TypeExtensions.dll" Source="..\..\CloudVeilGUI\bin\Release x86\System.Reflection.TypeExtensions.dll" KeyPath="yes" />
       </Component>
@@ -227,9 +218,6 @@
       </Component>
       <Component Id="comp_55338F53_8EBF" Guid="936C230A-84C5-4D46-AB9A-B8124F6FCC7E" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_A978A7B4_FF11" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Security.Principal.Windows.dll" Source="..\..\CloudVeilGUI\bin\Release x86\System.Security.Principal.Windows.dll" KeyPath="yes" />
-      </Component>
-      <Component Id="comp_2AF1BD6A_47A7" Guid="BFBBADC1-2244-4CB6-8760-CC834BE8F809" Permanent="no" SharedDllRefCount="no" Transitive="no">
-        <File Id="_E8EF3FD9_47FF" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="System.Text.Encoding.CodePages.dll" Source="..\..\CloudVeilGUI\bin\Release x86\System.Text.Encoding.CodePages.dll" KeyPath="yes" />
       </Component>
       <Component Id="comp_D94B5152_9FA6" Guid="F04F0B99-CB06-42E1-83E3-FD5B6B8800BA" Permanent="no" SharedDllRefCount="no" Transitive="no">
         <File Id="_4B378F92_C994" DiskId="1" Hidden="no" ReadOnly="no" TrueType="no" System="no" Vital="yes" Name="EmbedIO.dll" Source="..\..\CloudVeilGUI\bin\Release x86\EmbedIO.dll" KeyPath="yes" />
