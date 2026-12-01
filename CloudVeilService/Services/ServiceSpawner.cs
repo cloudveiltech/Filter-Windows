@@ -49,6 +49,14 @@ namespace CloudVeilService.Services
                     TaskDefinition def = service.NewTask();
                     def.RegistrationInfo.Description = "Ensures that CloudVeil is running";
                     def.Principal.LogonType = TaskLogonType.ServiceAccount;
+                    def.Principal.UserId = "SYSTEM";
+                    def.Principal.RunLevel = TaskRunLevel.Highest;
+                    def.Settings.DisallowStartIfOnBatteries = false;
+                    def.Settings.StopIfGoingOnBatteries = false;
+                    def.Settings.MultipleInstances = TaskInstancesPolicy.IgnoreNew;
+                    def.Settings.ExecutionTimeLimit = TimeSpan.FromMinutes(5);
+                    def.Settings.StartWhenAvailable = true;
+
 
                     var thisAppDir = AppDomain.CurrentDomain.BaseDirectory;
                     ExecAction action = new ExecAction(string.Format("{0}{1}.exe", thisAppDir, "FilterAgent.Windows"), "start");
@@ -58,7 +66,13 @@ namespace CloudVeilService.Services
                     LogonTrigger trigger = (LogonTrigger)def.Triggers.Add(new LogonTrigger());
                     trigger.Delay = new TimeSpan(0, 2, 0);
 
-                    service.RootFolder.RegisterTaskDefinition(serviceCheckTaskName, def);
+                    def.Triggers.Add(new BootTrigger { Delay = TimeSpan.FromMinutes(1) });
+                    def.Triggers.Add(new TimeTrigger(DateTime.Now)
+                    {
+                        Repetition = new RepetitionPattern(TimeSpan.FromMinutes(10), TimeSpan.Zero)
+                    });
+                    service.RootFolder.RegisterTaskDefinition(serviceCheckTaskName, def,
+                        TaskCreation.CreateOrUpdate, "SYSTEM", null, TaskLogonType.ServiceAccount);
                 }
             }
             catch(Exception e)
@@ -74,6 +88,26 @@ namespace CloudVeilService.Services
         {
             // Do nothing. At this point the static ctor should be
             // called and this will just ensure that.
+        }
+
+        public static void RemoveServiceCheckTask()
+        {
+            var log = LoggerUtil.GetAppWideLogger();
+            try
+            {
+                using(TaskService service = new TaskService())
+                {
+                    if(service.GetTask(serviceCheckTaskName) != null)
+                    {
+                        service.RootFolder.DeleteTask(serviceCheckTaskName);
+                        log.Info("CloudVeilCheck task removed after authorized deactivation.");
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                LoggerUtil.RecursivelyLogException(log, e);
+            }
         }
     }
 }

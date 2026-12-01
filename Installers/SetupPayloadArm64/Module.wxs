@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Module Id="CloudVeilPayload" Language="1033" Version="2.3.01" Codepage="1252" Guid="433B312B470946BCB84F97D922EAD9E1" InstallerVersion="500">
     <SummaryInformation Description="SetupPayloadArm64" Manufacturer="CloudVeil Technologies Inc." />
@@ -118,7 +118,7 @@
       </Component>
       <Component Id="MANAGEDWIFI.DLL" DiskId="1" Guid="FD10D629-0888-42B3-B625-F2E646923E21">
         <File Id="MANAGEDWIFI.DLL" Name="ManagedWifi.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\ManagedWifi.dll" />
-      </Component>     
+      </Component>
       <Component Id="MICROSOFT.DATA.SQLITE.DLL" DiskId="1" Guid="5A7A0899-545A-4803-B2D2-9E26D8CC1E9F">
         <File Id="MICROSOFT.DATA.SQLITE.DLL" Name="Microsoft.Data.Sqlite.dll" Source="..\..\CloudVeilGUI\bin\Release Arm64\Microsoft.Data.Sqlite.dll" />
       </Component>

@@ -866,6 +866,17 @@ namespace FilterProvider.Common.Services
                         {
                             Task.Run(async () =>
                             {
+                                try
+                                {
+                                    // Before the service is deleted, otherwise the task would
+                                    // reinstall it via FilterAgent on the next run.
+                                    systemServices.StopProtectiveServices();
+                                }
+                                catch(Exception e)
+                                {
+                                    LoggerUtil.RecursivelyLogException(logger, e);
+                                }
+
                                 UninstallMainService();
                                 await Task.Delay(1500);
                                 Environment.Exit((int)ExitCodes.ShutdownWithoutSafeguards);
@@ -1351,13 +1362,10 @@ namespace FilterProvider.Common.Services
             // Start filtering, always.
             if(filteringEngine != null && !filteringEngine.IsRunning)
             {
-                logger.Info("11111111111111111111");
                 filterEngineStartupBgWorker = new BackgroundWorker();
                 filterEngineStartupBgWorker.DoWork += ((object sender, DoWorkEventArgs e) =>
                 {
-                    logger.Info("2222222222222222222");
                     StartFiltering();
-                    logger.Info("6666666666");
                 });
 
                 filterEngineStartupBgWorker.RunWorkerAsync();
@@ -1369,12 +1377,9 @@ namespace FilterProvider.Common.Services
             // option to trust the local certificate store, we don't have to do that anymore.
             try
             {
-                logger.Info("33333333333333");
                 if(!string.IsNullOrEmpty(WebServiceUtil.Default.AuthToken))
                 {
-                    logger.Info("4444444444444444");
                     trustManager.EstablishTrust();
-                    logger.Info("55555555555555555");
                 }
             }
             catch(Exception ffe)

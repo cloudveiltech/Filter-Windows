@@ -71,6 +71,7 @@ namespace FilterProvider.Common.Platform
         /// </summary>
         /// <returns>A ComputerInfo object</returns>
         ComputerInfo GetComputerInfo();
+        void StopProtectiveServices();
 
         /// <summary>
         /// Does not need to be available until after OnStartProxy is fired.

@@ -73,6 +73,19 @@ namespace CloudVeilService.Services
 
                 logger = LoggerUtil.GetAppWideLogger();
 
+                if(!isTestRun)
+                {
+                    try
+                    { 
+                        SetServicePermissions("FilterServiceProvider");
+                    }
+                    catch(Exception e)
+                    {
+                        // Must never prevent the filter from starting.
+                        LoggerUtil.RecursivelyLogException(logger, e);
+                    }
+                }
+
                 return provider.Start(isTestRun);
             }
             catch(Exception e)
@@ -112,13 +125,6 @@ namespace CloudVeilService.Services
         }
 
         #endregion Windows Service API
-
-
-        /// <summary>
-        /// Since clean shutdown can be called from a couple of different places, we'll use this and
-        /// some locks to ensure it's only done once.
-        /// </summary>
-        private volatile bool cleanShutdownComplete = false;
 
         /// <summary>
         /// Used to ensure clean shutdown once. 
@@ -164,6 +170,7 @@ namespace CloudVeilService.Services
 
         const string SystemAccountIdentifier = "S-1-5-18";
         const string EveryoneIdentifier = "S-1-1-0";
+        const string AdministratorsIdentifier = "S-1-5-32-544";
 
         private void SetDirectoryAsSystemOnly(string name)
         {
@@ -196,6 +203,8 @@ namespace CloudVeilService.Services
         {
             SecurityIdentifier si = new SecurityIdentifier(SystemAccountIdentifier);
             SecurityIdentifier everyone = new SecurityIdentifier(EveryoneIdentifier);
+            SecurityIdentifier admins = new SecurityIdentifier(AdministratorsIdentifier);
+
 
             RawSecurityDescriptor securityDescriptor = null;
             if(!Security.GetServiceSecurity(name, out securityDescriptor))
@@ -212,17 +221,27 @@ namespace CloudVeilService.Services
                 ServiceAccessFlags systemFlags = ServiceAccessFlags.WriteOwner | ServiceAccessFlags.WriteDac | ServiceAccessFlags.ReadControl |
                     ServiceAccessFlags.Delete | ServiceAccessFlags.UserDefinedControl | ServiceAccessFlags.Interrogate | ServiceAccessFlags.PauseContinue |
                     ServiceAccessFlags.Stop | ServiceAccessFlags.Start | ServiceAccessFlags.EnumerateDependents | ServiceAccessFlags.QueryStatus |
-                    ServiceAccessFlags.QueryConfig;
+                    ServiceAccessFlags.QueryConfig | ServiceAccessFlags.ChangeConfig;
 
+                // Everyone, including Administrators, can only query and start the service.
+                // No Stop, ChangeConfig, Delete or WriteDac: `sc config ... start= disabled`,
+                // `sc failure` and `sc delete` return "Access is denied" for anyone except SYSTEM.
                 ServiceAccessFlags everyoneFlags = ServiceAccessFlags.QueryConfig | ServiceAccessFlags.QueryStatus | ServiceAccessFlags.EnumerateDependents |
-                    ServiceAccessFlags.Start | ServiceAccessFlags.Stop | ServiceAccessFlags.PauseContinue | ServiceAccessFlags.Interrogate | ServiceAccessFlags.UserDefinedControl;
-
+                ServiceAccessFlags.Start | ServiceAccessFlags.Interrogate | ServiceAccessFlags.UserDefinedControl;
+                ServiceAccessFlags adminFlags = everyoneFlags | ServiceAccessFlags.ReadControl;
+ 
                 securityDescriptor.DiscretionaryAcl.InsertAce(0, new CommonAce(AceFlags.None, AceQualifier.AccessAllowed, (int)systemFlags, si, false, null));
-                securityDescriptor.DiscretionaryAcl.InsertAce(1, new CommonAce(AceFlags.None, AceQualifier.AccessAllowed, (int)everyoneFlags, everyone, false, null));
+                securityDescriptor.DiscretionaryAcl.InsertAce(1, new CommonAce(AceFlags.None, AceQualifier.AccessAllowed, (int)adminFlags, admins, false, null));
+                securityDescriptor.DiscretionaryAcl.InsertAce(2, new CommonAce(AceFlags.None, AceQualifier.AccessAllowed, (int)everyoneFlags, everyone, false, null));
+
 
                 if(!Security.SetServiceSecurity(name, securityDescriptor))
                 {
                     logger.Warn($"Unable to set proper service permissions for {name} because of Win32 error {Marshal.GetLastWin32Error()}");
+                }
+                else
+                { 
+                    logger.Info($"Service permissions for {name} locked down.");
                 }
             }
         }
@@ -341,91 +360,6 @@ namespace CloudVeilService.Services
             foreach(var app in provider.PolicyConfiguration.Configuration.CustomBlockedApps)
             {
                 diverter.AddBlockedApp(app, allProcesess);
-            }
-        }
-
-        private void OnAppSessionEnding(object sender, SessionEndingEventArgs e)
-        {
-            logger.Info("Session ending.");
-
-            // THIS MUST BE DONE HERE ALWAYS, otherwise, we get BSOD.
-            CriticalKernelProcessUtility.SetMyProcessAsNonKernelCritical();
-
-            Environment.Exit((int)ExitCodes.ShutdownWithSafeguards);
-        }
-
-        /// <summary>
-        /// Called whenever the app is shut down with an authorized key, or when the system is
-        /// shutting down, or when the user is logging off.
-        /// </summary>
-        /// <param name="installSafeguards">
-        /// Indicates whether or not safeguards should be put in place when we exit the application
-        /// here. Safeguards means that we're going to do all that we can to ensure that our function
-        /// is not bypassed, and that we're going to be forced to run again.
-        /// </param>
-        private void DoCleanShutdown(bool installSafeguards)
-        {
-            // No matter what, ensure that all GUI instances for all users are
-            // immediately shut down, because we, the service, are shutting down.
-            lock(cleanShutdownLock)
-            {
-                if(!cleanShutdownComplete)
-                {
-                    try
-                    {
-                        // Pull our critical status.
-                        CriticalKernelProcessUtility.SetMyProcessAsNonKernelCritical();
-                    }
-                    catch(Exception e)
-                    {
-                        LoggerUtil.RecursivelyLogException(logger, e);
-                    }
-
-                    if(installSafeguards)
-                    {
-                        try
-                        {
-                            // Ensure we're automatically running at startup.
-                            var scProcNfo = new ProcessStartInfo("sc.exe");
-                            scProcNfo.UseShellExecute = false;
-                            scProcNfo.WindowStyle = ProcessWindowStyle.Hidden;
-                            scProcNfo.Arguments = "config \"FilterServiceProvider\" start= auto";
-                            Process.Start(scProcNfo).WaitForExit();
-                        }
-                        catch(Exception e)
-                        {
-                            LoggerUtil.RecursivelyLogException(logger, e);
-                        }
-
-                        try
-                        {
-                            var cfg = provider.PolicyConfiguration.Configuration;
-                            if(cfg != null && cfg.BlockInternet)
-                            {
-                                // While we're here, let's disable the internet so that the user
-                                // can't browse the web without us. Only do this of course if configured.
-                                try
-                                {
-                                    WFPUtility.DisableInternet();
-                                }
-                                catch { }
-                            }
-                        }
-                        catch(Exception e)
-                        {
-                            LoggerUtil.RecursivelyLogException(logger, e);
-                        }
-                    }
-                    else
-                    {
-                        // Means that our user got a granted deactivation request, or installed but
-                        // never activated.
-                        logger.Info("Shutting down without safeguards.");
-                    }
-
-                    // Flag that clean shutdown was completed already.
-                    cleanShutdownComplete = true;
-                }
             }
         }
     }

@@ -34,7 +34,7 @@ namespace FilterAgent.Windows
             ':'
         };
 
-        private static bool hasElevatedPrivileges()
+        private static bool HasElevatedPrivileges()
         {
             var id = WindowsIdentity.GetCurrent();
 
@@ -42,7 +42,7 @@ namespace FilterAgent.Windows
             return principal.IsInRole(WindowsBuiltInRole.Administrator);
         }
 
-        private static Process getRunningProcess(string processNameToObserve)
+        private static Process GetRunningProcess(string processNameToObserve)
         {
             foreach(var proc in Process.GetProcesses())
             {
@@ -55,10 +55,10 @@ namespace FilterAgent.Windows
             return null;
         }
 
-        private static void startService(string serviceName)
+        private static void StartService(string serviceName)
         {
             int numTries = 0;
-            while(!resuscitate(serviceName) && numTries < 60)
+            while(!Resuscitate(serviceName) && numTries < 60)
             {
                 Thread.Sleep(1000);
                 ++numTries;
@@ -70,7 +70,7 @@ namespace FilterAgent.Windows
             }
         }
 
-        private static bool resuscitate(string serviceName)
+        private static bool Resuscitate(string serviceName)
         {
             Console.WriteLine("Attempting start of service {0}", serviceName);
 
@@ -151,25 +151,25 @@ namespace FilterAgent.Windows
             return success;
         }
 
-        static void usage()
+        static void Usage()
         {
             Console.WriteLine("Usage: FilterAgent.Windows.exe [start|check]");
         }
 
-        static int connectivityCheck()
+        static int ConnectivityCheck()
         {
-            return (int)ConnectivityCheck.IsAccessible();
+            return (int)Filter.Platform.Common.Util.ConnectivityCheck.IsAccessible();
         }
 
         static void Main(string[] args)
         {
             if(args.Length == 0)
             {
-                usage();
+                Usage();
                 Environment.Exit(1);
             }
 
-            if(!hasElevatedPrivileges())
+            if(!HasElevatedPrivileges())
             {
                 Console.WriteLine("Requires elevated privileges");
                 Environment.Exit(2);
@@ -177,7 +177,7 @@ namespace FilterAgent.Windows
 
             if(args[0] == "start")
             {
-                if(!hasElevatedPrivileges())
+                if(!HasElevatedPrivileges())
                 {
                     Console.WriteLine("Requires elevated privileges");
                     Environment.Exit(2);
@@ -199,20 +199,20 @@ namespace FilterAgent.Windows
                 mutexName = string.Join("", processBinaryPath.Where(x => !s_toRemoveFromPath.Contains(x)).ToList());
                 processBinaryAbsPath = processBinaryPath;
 
-                if(getRunningProcess("FilterServiceProvider") != null)
+                if(GetRunningProcess("FilterServiceProvider") != null)
                 {
                     Environment.Exit(0);
                 }
 
-                startService("FilterServiceProvider");
+                StartService("FilterServiceProvider");
             }
             else if(args[0] == "check")
             {
-                Environment.Exit(connectivityCheck());
+                Environment.Exit(ConnectivityCheck());
             }
             else
             {
-                usage();
+                Usage();
                 Environment.Exit(1);
             }
         }

@@ -467,6 +467,10 @@ namespace CloudVeilService.Platform
                 LoggerUtil.RecursivelyLogException(logger, e);
             }
         }
+        public void StopProtectiveServices()
+        {
+            ServiceSpawner.RemoveServiceCheckTask();
+        }
 
         public event EventHandler OnStartProxy;
     }
