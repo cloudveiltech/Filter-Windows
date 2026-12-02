@@ -111,9 +111,9 @@ $builds = @(
     @("x64", "CloudVeilService\CloudVeilService.csproj", $cleanBuild),
     @("x86", "CloudVeilService\CloudVeilService.csproj", $cleanBuild),
     @("ARM64", "CloudVeilService\CloudVeilService.csproj", $cleanBuild),
-    @("x64", "CloudVeilGUI\CloudVeilGUI.csproj", "Build"),
-    @("x86", "CloudVeilGUI\CloudVeilGUI.csproj", "Build"),
-    @("ARM64", "CloudVeilGUI\CloudVeilGUI.csproj", "Build"),
+    @("x64", "CloudVeilGUI\CloudVeilGUI.csproj", $cleanBuild),
+    @("x86", "CloudVeilGUI\CloudVeilGUI.csproj", $cleanBuild),
+    @("ARM64", "CloudVeilGUI\CloudVeilGUI.csproj", $cleanBuild),
     @("AnyCPU", "CloudVeilInstallerUI\CloudVeilInstallerUI.csproj", $cleanBuild)
 )
 
